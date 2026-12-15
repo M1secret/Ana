@@ -1,1 +1,294 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#fdf2f6" />
+  <title>2 Meses de Nós ❤️</title>
 
+  <!-- Fontes modernas e delicadas -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="theme-day">
+  <!-- Camada atmosférica: estrelas, corações e lanternas flutuantes (Enrolados) -->
+  <div class="sky-backdrop" aria-hidden="true">
+    <div class="sky-gradient sky-gradient--day"></div>
+    <div class="sky-gradient sky-gradient--twilight"></div>
+    <div class="stars-layer" id="starsLayer"></div>
+    <div class="ambient-layer" id="ambientLayer"></div>
+    <div class="particles-layer" id="particlesLayer"></div>
+  </div>
+
+  <!-- Controles discretos superiores (sem menus de navegação) -->
+  <header class="top-bar">
+    <div class="keepsake-pill" id="keepsakePill">
+      <span class="keepsake-pill__sun" aria-hidden="true">✦</span>
+      <span id="coupleBadgeText">2 Meses</span>
+    </div>
+
+    <button
+      type="button"
+      class="music-toggle"
+      id="musicToggle"
+      aria-label="Ativar ou pausar música de fundo"
+      aria-pressed="false"
+    >
+      <span class="music-toggle__icon" aria-hidden="true">♪</span>
+      <span class="music-toggle__label" id="musicLabel">Música</span>
+    </button>
+  </header>
+
+  <!-- Áudio local fixo no projeto (sem depender de terceiros) -->
+  <audio id="bgMusic" preload="auto" loop>
+    <source src="assets/venus-vmz.mp4" type="audio/mp4" />
+  </audio>
+
+  <!-- Palco principal das 4 cenas -->
+  <main class="stage" id="stage">
+    <!-- CENA 1 — A SURPRESA -->
+    <section
+      class="scene scene--active"
+      id="scene1"
+      data-scene="1"
+      aria-labelledby="scene1Title"
+    >
+      <div class="scene-card scene-card--glass">
+        <p class="scene-eyebrow">Cena I · Um brilho diferente</p>
+
+        <div class="tangled-crest" aria-hidden="true">
+          <svg viewBox="0 0 64 64" class="tangled-crest__svg">
+            <defs>
+              <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#ffe799" />
+                <stop offset="100%" stop-color="#e5a94c" />
+              </radialGradient>
+            </defs>
+            <g fill="url(#sunGlow)">
+              <path d="M32 4 L35 16 L32 14 L29 16 Z" />
+              <path d="M32 60 L35 48 L32 50 L29 48 Z" />
+              <path d="M4 32 L16 29 L14 32 L16 35 Z" />
+              <path d="M60 32 L48 29 L50 32 L48 35 Z" />
+              <path d="M12.2 12.2 L22.5 18.6 L19.8 19.8 L18.6 22.5 Z" />
+              <path d="M51.8 51.8 L41.5 45.4 L44.2 44.2 L45.4 41.5 Z" />
+              <path d="M51.8 12.2 L45.4 22.5 L44.2 19.8 L41.5 18.6 Z" />
+              <path d="M12.2 51.8 L18.6 41.5 L19.8 44.2 L22.5 45.4 Z" />
+            </g>
+            <circle cx="32" cy="32" r="11" fill="none" stroke="url(#sunGlow)" stroke-width="1.6" />
+            <path
+              d="M32 38.2 C27.5 34.8 25 32.2 25 29.5 C25 27.6 26.5 26.2 28.3 26.2 C29.7 26.2 31 27 32 28.3 C33 27 34.3 26.2 35.7 26.2 C37.5 26.2 39 27.6 39 29.5 C39 32.2 36.5 34.8 32 38.2 Z"
+              fill="#e3647f"
+            />
+          </svg>
+        </div>
+
+        <!-- Mini retratos do casal (carregados via script.js) -->
+        <div class="couple-lockets" id="coupleLockets" hidden></div>
+
+        <h1 class="scene-title" id="scene1Title">
+          Ei, tenho uma coisinha para você...
+        </h1>
+
+        <p class="scene-whisper" id="scene1Whisper">
+          Como nos nossos filmes favoritos, toda história linda começa com um pequeno detalhe.
+        </p>
+
+        <button type="button" class="btn btn--primary" id="btnToScene2">
+          <span>O que é? ❤️</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- CENA 2 — O ENVELOPE -->
+    <section
+      class="scene"
+      id="scene2"
+      data-scene="2"
+      aria-labelledby="scene2Title"
+      aria-hidden="true"
+    >
+      <div class="scene-envelope-wrap">
+        <p class="scene-eyebrow">Cena II · Um bilhete guardado</p>
+        <h2 class="scene-subtitle" id="scene2Title">
+          Preparei algo especial para você...
+        </h2>
+
+        <div class="envelope-stage">
+          <button
+            type="button"
+            class="envelope"
+            id="envelopeBtn"
+            aria-label="Abrir envelope com a carta"
+          >
+            <span class="envelope__shadow" aria-hidden="true"></span>
+
+            <!-- Carta que desliza para fora -->
+            <span class="envelope__letter" aria-hidden="true">
+              <span class="envelope__letter-lines">
+                <span class="line line--accent">Para nós dois</span>
+                <span class="line"></span>
+                <span class="line line--short"></span>
+              </span>
+              <span class="envelope__letter-heart">❤</span>
+            </span>
+
+            <!-- Corpo do envelope -->
+            <span class="envelope__back" aria-hidden="true"></span>
+            <span class="envelope__pocket" aria-hidden="true"></span>
+            <span class="envelope__flap" aria-hidden="true"></span>
+
+            <!-- Selo de cera inspirado no Sol de Enrolados + Coração -->
+            <span class="wax-seal" aria-hidden="true">
+              <svg viewBox="0 0 48 48" class="wax-seal__svg">
+                <circle cx="24" cy="24" r="20" fill="#d9536f" />
+                <circle cx="24" cy="24" r="16.5" fill="none" stroke="#f7d388" stroke-width="1.1" stroke-dasharray="2 2.2" />
+                <path
+                  d="M24 31.2 C19.5 27.8 17 25.1 17 22.3 C17 20.3 18.6 18.8 20.5 18.8 C21.9 18.8 23.1 19.6 24 20.9 C24.9 19.6 26.1 18.8 27.5 18.8 C29.4 18.8 31 20.3 31 22.3 C31 25.1 28.5 27.8 24 31.2 Z"
+                  fill="#fff4e6"
+                />
+              </svg>
+            </span>
+          </button>
+        </div>
+
+        <p class="tap-hint" id="envelopeHint">
+          Toque no envelope para abrir ✨
+        </p>
+      </div>
+    </section>
+
+    <!-- CENA 3 — A CARTINHA -->
+    <section
+      class="scene"
+      id="scene3"
+      data-scene="3"
+      aria-labelledby="letterHeading"
+      aria-hidden="true"
+    >
+      <article class="letter-paper">
+        <div class="letter-paper__header">
+          <span class="scene-eyebrow">Cena III · Nossa Cartinha</span>
+          <span class="letter-date-tag" id="letterDateTag">2 Meses</span>
+        </div>
+
+        <h2 class="sr-only" id="letterHeading">Carta comemorativa de 2 meses</h2>
+
+        <!-- Texto digitado gradualmente via JS -->
+        <div class="letter-body" id="letterBody" aria-live="polite"></div>
+
+        <!-- Fotos opcionais do casal (configuráveis em script.js) -->
+        <div class="polaroid-gallery" id="polaroidGallery" hidden></div>
+
+        <div class="letter-footer" id="letterFooter">
+          <p class="letter-signature" id="letterSignature">Com carinho ♥</p>
+          <button type="button" class="btn btn--primary" id="btnToScene4">
+            <span>Tenho mais uma surpresa...</span>
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- CENA 4 — O FINAL SURPRESA (Noite das Lanternas + Filmes de Romance) -->
+    <section
+      class="scene"
+      id="scene4"
+      data-scene="4"
+      aria-labelledby="finalMessage"
+      aria-hidden="true"
+    >
+      <div class="finale-wrap">
+        <p class="scene-eyebrow scene-eyebrow--light">Cena IV · E enfim a luz brilhou</p>
+
+        <!-- Coração principal pulsante + aura de lanternas -->
+        <button
+          type="button"
+          class="heart-orb"
+          id="finaleHeartBtn"
+          aria-label="Coração pulsante: toque para soltar mais brilhos e lanternas"
+        >
+          <span class="heart-orb__halo" aria-hidden="true"></span>
+          <span class="heart-orb__ring" aria-hidden="true"></span>
+          <svg viewBox="0 0 120 110" class="heart-orb__svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="finaleHeartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ff9ebb" />
+                <stop offset="50%" stop-color="#eb5d7e" />
+                <stop offset="100%" stop-color="#d63b63" />
+              </linearGradient>
+              <filter id="heartSoftGlow" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="4" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+            <path
+              d="M60 100 C57 97.6 12 67 12 36 C12 19.5 25 8 40 8 C49.5 8 56.5 13 60 19.5 C63.5 13 70.5 8 80 8 C95 8 108 19.5 108 36 C108 67 63 97.6 60 100 Z"
+              fill="url(#finaleHeartGrad)"
+              filter="url(#heartSoftGlow)"
+            />
+            <!-- Brilho sutil interno -->
+            <path
+              d="M34 25 C28 28 25 34 25 40"
+              fill="none"
+              stroke="rgba(255,255,255,0.55)"
+              stroke-width="3.2"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
+
+        <h2 class="finale-message" id="finalMessage">
+          Que sejam apenas os primeiros de muitos meses. Eu gosto muito de você! ❤️
+        </h2>
+
+        <p class="finale-celebration" id="finalCelebration">
+          Feliz 2 meses de namoro!
+        </p>
+
+        <!-- Mini polaroides do casal na cena final (carregadas via script.js) -->
+        <div class="finale-photos" id="finalePhotos" hidden></div>
+
+        <!-- Inspirações de Enrolados e Filmes de Romance -->
+        <div class="cinema-card" id="cinemaCard">
+          <div class="cinema-card__top">
+            <span class="cinema-card__tag" id="cinemaMovieTag">✨ Enrolados</span>
+            <button
+              type="button"
+              class="cinema-card__next"
+              id="nextQuoteBtn"
+              aria-label="Ver outra citação romântica de filme"
+            >
+              Outra cena ↻
+            </button>
+          </div>
+          <p class="cinema-card__quote" id="cinemaQuoteText">
+            “E enfim a luz brilhou… tudo ficou mais bonito depois que você chegou.”
+          </p>
+        </div>
+
+        <button type="button" class="replay-link" id="replayBtn">
+          Rever desde o começo ↺
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Indicador mínimo de cena (apenas visual, sem menu) -->
+  <footer class="scene-dots" aria-hidden="true">
+    <span class="scene-dot scene-dot--active" data-dot="1"></span>
+    <span class="scene-dot" data-dot="2"></span>
+    <span class="scene-dot" data-dot="3"></span>
+    <span class="scene-dot" data-dot="4"></span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

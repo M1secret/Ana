@@ -1,0 +1,1202 @@
+/* ==========================================================================
+   2 Meses de Namoro — Identidade Visual Romântica + Enrolados & Cinema
+   ========================================================================== */
+
+:root {
+  --bg-blush: #fff3f6;
+  --bg-rose: #fde3ec;
+  --bg-lavender: #f4ebf8;
+  --bg-ivory: #fffaf5;
+
+  --rose-primary: #d94f6d;
+  --rose-deep: #b83755;
+  --rose-soft: #f59bb1;
+  --gold-lantern: #f7c96b;
+  --gold-glow: #ffe699;
+
+  --text-dark: #432833;
+  --text-muted: #7b5866;
+  --text-light: #fff7fa;
+
+  --glass-bg: rgba(255, 252, 253, 0.78);
+  --glass-border: rgba(255, 255, 255, 0.85);
+  --shadow-soft: 0 22px 55px rgba(154, 67, 94, 0.14);
+
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-hand: "Caveat", cursive;
+
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--text-dark);
+  background: var(--bg-blush);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100dvh;
+  transition: color 1.2s var(--ease-out-expo);
+}
+
+body.theme-twilight {
+  color: var(--text-light);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Fundo Atmosférico (Gradientes, Estrelas, Corações e Lanternas de Enrolados)
+   ========================================================================== */
+
+.sky-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sky-gradient {
+  position: absolute;
+  inset: 0;
+  transition: opacity 1.5s var(--ease-out-expo);
+}
+
+.sky-gradient--day {
+  background:
+    radial-gradient(circle at 18% 18%, rgba(255, 232, 179, 0.48) 0%, transparent 45%),
+    radial-gradient(circle at 82% 24%, rgba(248, 198, 216, 0.55) 0%, transparent 48%),
+    radial-gradient(circle at 50% 85%, rgba(235, 214, 245, 0.55) 0%, transparent 55%),
+    linear-gradient(155deg, #fff8fa 0%, #fde6ef 48%, #f8eef9 100%);
+  opacity: 1;
+}
+
+.sky-gradient--twilight {
+  background:
+    radial-gradient(circle at 50% 42%, rgba(247, 166, 128, 0.24) 0%, transparent 52%),
+    radial-gradient(circle at 20% 20%, rgba(162, 108, 184, 0.28) 0%, transparent 46%),
+    linear-gradient(180deg, #1d1229 0%, #361d3e 38%, #6d3452 74%, #a85669 100%);
+  opacity: 0;
+}
+
+body.theme-twilight .sky-gradient--day {
+  opacity: 0;
+}
+
+body.theme-twilight .sky-gradient--twilight {
+  opacity: 1;
+}
+
+.stars-layer,
+.ambient-layer,
+.particles-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff7d6;
+  opacity: 0.2;
+  animation: twinkle var(--dur, 4s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+body.theme-twilight .star {
+  opacity: 0.78;
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    transform: scale(0.8);
+    opacity: 0.25;
+  }
+  50% {
+    transform: scale(1.35);
+    opacity: 0.92;
+  }
+}
+
+/* Corações suaves flutuando no fundo */
+.bg-heart {
+  position: absolute;
+  bottom: -40px;
+  color: rgba(217, 79, 109, 0.22);
+  font-size: var(--size, 18px);
+  animation: floatUp var(--dur, 14s) linear infinite;
+  animation-delay: var(--delay, 0s);
+  will-change: transform, opacity;
+}
+
+body.theme-twilight .bg-heart {
+  color: rgba(255, 179, 200, 0.34);
+}
+
+/* Lanternas flutuantes inspiradas em Enrolados */
+.lantern {
+  position: absolute;
+  bottom: -70px;
+  width: var(--w, 26px);
+  height: calc(var(--w, 26px) * 1.32);
+  opacity: 0;
+  animation: lanternFloat var(--dur, 18s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+  will-change: transform, opacity;
+  filter: drop-shadow(0 0 10px rgba(247, 201, 107, 0.45));
+}
+
+body.theme-day .lantern {
+  opacity: 0.42;
+}
+
+body.theme-twilight .lantern {
+  opacity: 0.92;
+  filter: drop-shadow(0 0 16px rgba(255, 214, 122, 0.75));
+}
+
+.lantern svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(0.85);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.75;
+  }
+  85% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(var(--drift, 28px), -112vh, 0) rotate(var(--rot, 16deg)) scale(1.05);
+    opacity: 0;
+  }
+}
+
+@keyframes lanternFloat {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(-3deg) scale(0.82);
+    opacity: 0;
+  }
+  15% {
+    opacity: var(--max-op, 0.6);
+  }
+  50% {
+    transform: translate3d(calc(var(--drift, 24px) * 0.5), -56vh, 0) rotate(3deg) scale(0.96);
+  }
+  88% {
+    opacity: var(--max-op, 0.6);
+  }
+  100% {
+    transform: translate3d(var(--drift, 24px), -116vh, 0) rotate(-2deg) scale(1.06);
+    opacity: 0;
+  }
+}
+
+/* Partículas decorativas ao redor do coração final e em cliques */
+.sparkle {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 50%;
+  will-change: transform, opacity;
+  animation: burstOut var(--dur, 1.4s) var(--ease-out-expo) forwards;
+}
+
+.sparkle--heart {
+  border-radius: 0;
+  background: transparent;
+  font-size: var(--size, 14px);
+  line-height: 1;
+}
+
+@keyframes burstOut {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.4);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--tx, 0px), var(--ty, -80px), 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+/* ==========================================================================
+   Barra Superior Discreta (Nomes/Data + Música)
+   ========================================================================== */
+
+.top-bar {
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top));
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left));
+  pointer-events: none;
+}
+
+.keepsake-pill,
+.music-toggle {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  color: var(--text-dark);
+  box-shadow: 0 6px 20px rgba(120, 48, 74, 0.08);
+  transition:
+    background 0.5s ease,
+    color 0.5s ease,
+    border-color 0.5s ease,
+    transform 0.2s ease;
+}
+
+body.theme-twilight .keepsake-pill,
+body.theme-twilight .music-toggle {
+  background: rgba(45, 23, 52, 0.55);
+  border-color: rgba(255, 224, 178, 0.28);
+  color: #fff3ea;
+}
+
+.keepsake-pill__sun {
+  color: #df9a2c;
+  font-size: 0.85rem;
+}
+
+.music-toggle {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.music-toggle:hover {
+  transform: translateY(-1px);
+}
+
+.music-toggle:active {
+  transform: scale(0.96);
+}
+
+.music-toggle.is-playing .music-toggle__icon {
+  display: inline-block;
+  animation: noteBounce 1.4s ease-in-out infinite;
+  color: var(--rose-primary);
+}
+
+body.theme-twilight .music-toggle.is-playing .music-toggle__icon {
+  color: var(--gold-lantern);
+}
+
+@keyframes noteBounce {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-2px) rotate(8deg); }
+}
+
+/* ==========================================================================
+   Palco e Transições de Cena
+   ========================================================================== */
+
+.stage {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 66px 18px 54px;
+}
+
+.scene {
+  grid-area: 1 / 1;
+  width: 100%;
+  max-width: 560px;
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px) scale(0.98);
+  pointer-events: none;
+  transition:
+    opacity 0.7s var(--ease-out-expo),
+    transform 0.7s var(--ease-out-expo),
+    visibility 0.7s linear;
+}
+
+.scene.scene--active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.scene.scene--leaving {
+  opacity: 0;
+  transform: translateY(-18px) scale(0.97);
+  pointer-events: none;
+}
+
+.scene-eyebrow {
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--rose-primary);
+  margin-bottom: 12px;
+}
+
+.scene-eyebrow--light {
+  color: var(--gold-glow);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* ==========================================================================
+   Botões com Feedback Tátil e Visual
+   ========================================================================== */
+
+.btn {
+  appearance: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 1rem;
+  border-radius: 999px;
+  padding: 14px 28px;
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.25s var(--ease-out-expo),
+    box-shadow 0.25s var(--ease-out-expo),
+    background 0.25s ease;
+}
+
+.btn--primary {
+  background: linear-gradient(135deg, #e76482 0%, #d44466 100%);
+  color: #ffffff;
+  box-shadow:
+    0 12px 26px rgba(212, 68, 102, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.btn--primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.65s ease;
+}
+
+.btn--primary:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow:
+    0 16px 32px rgba(212, 68, 102, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.btn--primary:hover::after {
+  transform: translateX(120%);
+}
+
+.btn--primary:active {
+  transform: translateY(1px) scale(0.97);
+  box-shadow: 0 6px 14px rgba(212, 68, 102, 0.28);
+}
+
+.btn:focus-visible,
+.envelope:focus-visible,
+.music-toggle:focus-visible,
+.heart-orb:focus-visible,
+.cinema-card__next:focus-visible,
+.replay-link:focus-visible {
+  outline: 2px solid var(--rose-primary);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   CENA 1 — A SURPRESA
+   ========================================================================== */
+
+.scene-card--glass {
+  width: 100%;
+  padding: clamp(28px, 6vw, 48px) clamp(22px, 5vw, 40px);
+  border-radius: 30px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tangled-crest {
+  width: 56px;
+  height: 56px;
+  margin-bottom: 10px;
+  animation: gentlePulse 4s ease-in-out infinite;
+}
+
+.couple-lockets {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.couple-locket {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2.5px solid #fffdf9;
+  box-shadow:
+    0 0 0 1.5px rgba(229, 169, 76, 0.55),
+    0 8px 18px rgba(145, 58, 86, 0.16);
+  background: #fde3ec;
+  transition: transform 0.35s var(--ease-out-expo);
+}
+
+.couple-locket + .couple-locket {
+  margin-left: -14px;
+}
+
+.couple-locket:hover {
+  transform: translateY(-3px) scale(1.06);
+  z-index: 2;
+}
+
+.couple-locket img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+}
+
+.tangled-crest__svg {
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes gentlePulse {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.06) rotate(4deg); }
+}
+
+.scene-title {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(1.9rem, 5.5vw, 2.7rem);
+  line-height: 1.18;
+  color: var(--text-dark);
+  margin-bottom: 14px;
+}
+
+.scene-whisper {
+  font-size: clamp(0.92rem, 2.8vw, 1rem);
+  line-height: 1.6;
+  color: var(--text-muted);
+  max-width: 34ch;
+  margin-bottom: 28px;
+}
+
+/* ==========================================================================
+   CENA 2 — O ENVELOPE
+   ========================================================================== */
+
+.scene-envelope-wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.scene-subtitle {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(1.65rem, 5vw, 2.25rem);
+  line-height: 1.2;
+  color: var(--text-dark);
+  margin-bottom: 30px;
+}
+
+.envelope-stage {
+  perspective: 1100px;
+  padding: 18px 10px 10px;
+}
+
+.envelope {
+  position: relative;
+  width: min(300px, 78vw);
+  height: min(200px, 52vw);
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 0.35s var(--ease-out-expo);
+  animation: envelopeFloat 3.6s ease-in-out infinite;
+}
+
+.envelope:hover {
+  transform: translateY(-5px) scale(1.02);
+}
+
+.envelope.is-opening {
+  animation: none;
+  cursor: default;
+}
+
+@keyframes envelopeFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+.envelope__shadow {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: -18px;
+  height: 22px;
+  background: radial-gradient(ellipse at center, rgba(160, 68, 96, 0.22), transparent 72%);
+  border-radius: 50%;
+  transition: transform 0.6s ease, opacity 0.6s ease;
+}
+
+.envelope__back {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #f3ccd8 0%, #f9dde6 100%);
+  box-shadow: 0 18px 42px rgba(145, 58, 86, 0.18);
+  z-index: 1;
+}
+
+/* Carta interna que desliza para fora */
+.envelope__letter {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  bottom: 12px;
+  height: 84%;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #fffdf9 0%, #fff6f8 100%);
+  border: 1px solid rgba(227, 173, 189, 0.55);
+  box-shadow: 0 6px 20px rgba(120, 50, 72, 0.12);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 18px 20px;
+  text-align: left;
+  transform: translateY(0);
+  transition: transform 0.9s var(--ease-out-expo) 0.42s;
+}
+
+.envelope__letter-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.envelope__letter-lines .line {
+  display: block;
+  height: 7px;
+  border-radius: 99px;
+  background: #f1dce3;
+  width: 82%;
+}
+
+.envelope__letter-lines .line--accent {
+  height: auto;
+  background: transparent;
+  font-family: var(--font-hand);
+  font-size: 1.05rem;
+  color: var(--rose-primary);
+  width: auto;
+}
+
+.envelope__letter-lines .line--short {
+  width: 55%;
+}
+
+.envelope__letter-heart {
+  align-self: flex-end;
+  color: var(--rose-primary);
+  font-size: 1.1rem;
+}
+
+/* Bolso frontal do envelope */
+.envelope__pocket {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  z-index: 3;
+  background:
+    linear-gradient(135deg, #fff5f8 50%, transparent 50.5%),
+    linear-gradient(225deg, #fbe8ef 50%, transparent 50.5%),
+    linear-gradient(0deg, #fdeef3 0%, #f9dae5 100%);
+  clip-path: polygon(0 0, 50% 48%, 100% 0, 100% 100%, 0 100%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+}
+
+/* Aba superior que abre em 3D */
+.envelope__flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 58%;
+  z-index: 4;
+  transform-origin: top center;
+  transform: rotateX(0deg);
+  transition:
+    transform 0.65s var(--ease-out-expo),
+    z-index 0s linear 0.28s;
+  background: linear-gradient(180deg, #fff8fa 0%, #f8d8e4 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  border-top-left-radius: 14px;
+  border-top-right-radius: 14px;
+  filter: drop-shadow(0 4px 6px rgba(139, 58, 84, 0.12));
+}
+
+/* Selo de cera */
+.wax-seal {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  width: 48px;
+  height: 48px;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  transition:
+    transform 0.4s var(--ease-out-expo),
+    opacity 0.35s ease;
+  filter: drop-shadow(0 4px 8px rgba(154, 42, 70, 0.25));
+}
+
+.wax-seal__svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Estado aberto do envelope */
+.envelope.is-opening .wax-seal {
+  opacity: 0;
+  transform: translate(-50%, -62%) scale(0.75);
+}
+
+.envelope.is-opening .envelope__flap {
+  transform: rotateX(175deg);
+  z-index: 1;
+}
+
+.envelope.is-opening .envelope__letter {
+  transform: translateY(-64%);
+}
+
+.tap-hint {
+  margin-top: 26px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+  animation: hintPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes hintPulse {
+  0%, 100% { opacity: 0.65; }
+  50% { opacity: 1; }
+}
+
+/* ==========================================================================
+   CENA 3 — A CARTINHA
+   ========================================================================== */
+
+.letter-paper {
+  width: 100%;
+  max-height: calc(100dvh - 132px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(217, 79, 109, 0.3) transparent;
+  padding: clamp(24px, 5vw, 38px) clamp(20px, 5vw, 36px);
+  border-radius: 26px;
+  background:
+    radial-gradient(circle at top right, rgba(255, 234, 186, 0.28), transparent 40%),
+    linear-gradient(180deg, rgba(255, 253, 251, 0.94) 0%, rgba(255, 245, 248, 0.92) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  position: relative;
+}
+
+.letter-paper__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid rgba(217, 79, 109, 0.14);
+}
+
+.letter-paper__header .scene-eyebrow {
+  margin-bottom: 0;
+}
+
+.letter-date-tag {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: rgba(253, 227, 236, 0.75);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.letter-body {
+  font-family: var(--font-serif);
+  font-size: clamp(1.12rem, 3.6vw, 1.32rem);
+  line-height: 1.66;
+  color: var(--text-dark);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 170px;
+}
+
+.letter-paragraph {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.letter-paragraph.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.typing-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  background: var(--rose-primary);
+  margin-left: 3px;
+  vertical-align: text-bottom;
+  animation: blinkCursor 0.8s steps(2, start) infinite;
+}
+
+@keyframes blinkCursor {
+  to { opacity: 0; }
+}
+
+/* Galeria Polaroid Opcional */
+.polaroid-gallery {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 152px));
+  justify-content: center;
+  gap: 14px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.65s var(--ease-out-expo), transform 0.65s var(--ease-out-expo);
+}
+
+.polaroid-gallery.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.polaroid {
+  background: #ffffff;
+  padding: 7px 7px 14px;
+  border-radius: 8px;
+  box-shadow: 0 10px 22px rgba(100, 42, 62, 0.13);
+  transform: rotate(var(--tilt, -2deg));
+  text-align: center;
+  transition: transform 0.35s var(--ease-out-expo);
+}
+
+.polaroid:hover {
+  transform: rotate(0deg) scale(1.03);
+}
+
+.polaroid img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center 22%;
+  border-radius: 4px;
+  display: block;
+}
+
+.polaroid figcaption {
+  margin-top: 8px;
+  font-family: var(--font-hand);
+  font-size: 1rem;
+  color: var(--text-muted);
+}
+
+.letter-footer {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 0.65s var(--ease-out-expo), transform 0.65s var(--ease-out-expo);
+}
+
+.letter-footer.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.letter-signature {
+  align-self: flex-end;
+  font-family: var(--font-hand);
+  font-size: 1.45rem;
+  color: var(--rose-deep);
+}
+
+/* ==========================================================================
+   CENA 4 — O FINAL SURPRESA (Coração Pulsante + Noite das Lanternas)
+   ========================================================================== */
+
+.finale-wrap {
+  width: 100%;
+  max-height: calc(100dvh - 120px);
+  overflow-y: auto;
+  scrollbar-width: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 8px 4px;
+}
+
+.finale-wrap::-webkit-scrollbar {
+  display: none;
+}
+
+.heart-orb {
+  position: relative;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  width: clamp(112px, 28vw, 144px);
+  height: clamp(104px, 26vw, 134px);
+  margin: 8px 0 18px;
+  display: grid;
+  place-items: center;
+  animation: heartBeat 2.1s ease-in-out infinite;
+}
+
+.heart-orb:active {
+  transform: scale(0.93);
+}
+
+.heart-orb__halo {
+  position: absolute;
+  inset: -18px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 196, 132, 0.42) 0%,
+    rgba(235, 93, 126, 0.22) 48%,
+    transparent 72%
+  );
+  animation: haloPulse 2.1s ease-in-out infinite;
+}
+
+.heart-orb__ring {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 228, 168, 0.38);
+  animation: ringExpand 2.6s ease-out infinite;
+}
+
+.heart-orb__svg {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+@keyframes heartBeat {
+  0%, 100% { transform: scale(1); }
+  18% { transform: scale(1.09); }
+  32% { transform: scale(0.99); }
+  48% { transform: scale(1.06); }
+}
+
+@keyframes haloPulse {
+  0%, 100% { transform: scale(0.95); opacity: 0.72; }
+  45% { transform: scale(1.16); opacity: 1; }
+}
+
+@keyframes ringExpand {
+  0% { transform: scale(0.85); opacity: 0.75; }
+  100% { transform: scale(1.42); opacity: 0; }
+}
+
+.finale-message {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 4.8vw, 2.15rem);
+  line-height: 1.3;
+  color: #fff8fb;
+  text-shadow: 0 4px 20px rgba(24, 10, 32, 0.35);
+  max-width: 24ch;
+  margin-bottom: 12px;
+}
+
+.finale-celebration {
+  font-family: var(--font-hand);
+  font-size: clamp(1.7rem, 5.2vw, 2.25rem);
+  color: var(--gold-glow);
+  text-shadow: 0 2px 14px rgba(247, 201, 107, 0.35);
+  margin-bottom: 14px;
+}
+
+.finale-photos {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.finale-photo {
+  width: clamp(82px, 23vw, 102px);
+  background: rgba(255, 252, 248, 0.96);
+  padding: 5px 5px 12px;
+  border-radius: 7px;
+  box-shadow:
+    0 10px 24px rgba(18, 6, 26, 0.38),
+    0 0 18px rgba(255, 224, 158, 0.25);
+  transform: rotate(var(--tilt, -4deg));
+  transition: transform 0.35s var(--ease-out-expo);
+}
+
+.finale-photo:hover {
+  transform: rotate(0deg) scale(1.06);
+}
+
+.finale-photo img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center 22%;
+  border-radius: 3px;
+  display: block;
+}
+
+/* Cartão discreto de Enrolados e Filmes de Romance */
+.cinema-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 14px 18px;
+  border-radius: 18px;
+  background: rgba(34, 18, 44, 0.45);
+  border: 1px solid rgba(255, 229, 178, 0.24);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  text-align: left;
+  margin-bottom: 16px;
+}
+
+.cinema-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.cinema-card__tag {
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--gold-lantern);
+}
+
+.cinema-card__next {
+  appearance: none;
+  border: 1px solid rgba(255, 229, 178, 0.28);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff2e8;
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.cinema-card__next:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.cinema-card__next:active {
+  transform: scale(0.95);
+}
+
+.cinema-card__quote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(0.98rem, 3vw, 1.08rem);
+  line-height: 1.45;
+  color: rgba(255, 246, 249, 0.94);
+  transition: opacity 0.28s ease;
+}
+
+.replay-link {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: rgba(255, 236, 242, 0.78);
+  font-family: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+  padding: 6px 12px;
+  border-radius: 999px;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.replay-link:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* ==========================================================================
+   Indicador Mínimo de Progresso (apenas visual)
+   ========================================================================== */
+
+.scene-dots {
+  position: fixed;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.scene-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(217, 79, 109, 0.25);
+  transition: width 0.4s var(--ease-out-expo), background 0.4s ease;
+}
+
+.scene-dot--active {
+  width: 20px;
+  background: var(--rose-primary);
+}
+
+body.theme-twilight .scene-dot {
+  background: rgba(255, 224, 178, 0.3);
+}
+
+body.theme-twilight .scene-dot--active {
+  background: var(--gold-lantern);
+}
+
+/* ==========================================================================
+   Responsividade Fina e Acessibilidade
+   ========================================================================== */
+
+@media (max-height: 640px) {
+  .stage {
+    padding: 58px 14px 40px;
+  }
+  .scene-subtitle {
+    margin-bottom: 18px;
+  }
+  .tap-hint {
+    margin-top: 16px;
+  }
+  .heart-orb {
+    width: 94px;
+    height: 86px;
+    margin: 4px 0 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.15s !important;
+  }
+}
